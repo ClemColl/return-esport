@@ -514,6 +514,46 @@ p{margin:0}
 }
 .player:hover .player-photo{transform:scale(1.06);filter:grayscale(0) contrast(1.1)}
 
+/* seconde photo : bascule au survol (posée -> action).
+   Tout est porté par `transition` (aucun `@keyframes`) : l'effet est donc
+   piloté par l'état :hover lui-même, réversible et interruptible à tout
+   instant dans les deux sens, y compris si la souris entre/sort vite.
+   Le liseré lumineux vient d'un drop-shadow : comme il calcule son ombre
+   sur la forme déjà découpée par clip-path, il colle tout seul au bord
+   du wipe pendant qu'il avance — pas d'élément à synchroniser à la main.
+   Les deux listes de filter ont les mêmes fonctions dans le même ordre
+   (grayscale/contrast/saturate/drop-shadow/drop-shadow) : c'est ce qui
+   permet au navigateur de les interpoler en fondu plutôt que de sauter
+   d'un état à l'autre. */
+.player-photo.alt{
+  opacity:0;
+  clip-path:inset(0 0 100% 0);
+  transform:scale(1);
+  filter:
+    grayscale(.35) contrast(1.06) saturate(1)
+    drop-shadow(0 0 0 rgba(168,85,247,0))
+    drop-shadow(0 0 0 rgba(255,45,142,0));
+  transition:
+    opacity .32s ease,
+    clip-path .46s cubic-bezier(.76,0,.24,1),
+    transform .6s cubic-bezier(.76,0,.24,1),
+    filter .4s ease;
+}
+.player:hover .player-photo.alt{
+  opacity:1;
+  clip-path:inset(0 0 0% 0);
+  transform:scale(1.06);
+  filter:
+    grayscale(0) contrast(1.12) saturate(1.08)
+    drop-shadow(-3px 7px 16px rgba(168,85,247,.5))
+    drop-shadow(3px 8px 18px rgba(255,45,142,.6));
+  transition:
+    opacity .16s ease,
+    clip-path .3s cubic-bezier(.16,1,.3,1),
+    transform .55s cubic-bezier(.16,1,.3,1),
+    filter .3s ease;
+}
+
 .player::before{
   content:"";position:absolute;inset:0;z-index:-1;
   background:linear-gradient(180deg,rgba(7,3,13,0) 28%,rgba(7,3,13,.72) 66%,rgba(7,3,13,.96) 100%);
@@ -842,7 +882,7 @@ footer p{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transf
     <div class="act-head rv">
       <p class="num">Acte I — L'équipe</p>
       <h2>Six mois<br>pour aller<br>chercher le Summit</h2>
-      <p class="lede">Return eSport s'est formée début 2026 à EVA Bordeaux-Lac. Quatre joueurs, une salle, aucune structure derrière. Voilà ce qu'on en a fait.</p>
+      <p class="lede">Return eSport s'est formée début 2026 à EVA Bordeaux-Lac.<br>Quatre joueurs, une salle, aucune structure derrière.<br>Voilà ce qu'on en a fait.</p>
     </div>
 
     <!-- ============ ROSTER ============
@@ -853,25 +893,29 @@ footer p{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transf
     <div class="roster">
       <article class="player rv">
         <span class="p-cap">Capitaine</span>
-        <div class="player-photo" style="background-image:linear-gradient(150deg,#5A0F52 0%,#B01C7A 48%,#1A0A20 100%)"></div>
+        <div class="player-photo" style="background-image:url('photos/Kairos.jpg')"></div>
+        <div class="player-photo alt" style="background-image:url('photos/Kai.jpg')"></div>
         <div class="p-body">
           <p class="p-name">KairosZen</p>
         </div>
       </article>
       <article class="player rv">
-        <div class="player-photo" style="background-image:linear-gradient(150deg,#3B1063 0%,#7B1FA8 46%,#160A26 100%)"></div>
+        <div class="player-photo" style="background-image:url('photos/Zepri.jpg')"></div>
+        <div class="player-photo alt" style="background-image:url('photos/Zep.jpg')"></div>
         <div class="p-body">
           <p class="p-name">Zepri</p>
         </div>
       </article>
       <article class="player rv">
-        <div class="player-photo" style="background-image:linear-gradient(150deg,#2A1266 0%,#6236C4 50%,#120A24 100%)"></div>
+        <div class="player-photo" style="background-image:url('photos/Livezje.jpg')"></div>
+        <div class="player-photo alt" style="background-image:url('photos/Liv.jpg')"></div>
         <div class="p-body">
           <p class="p-name">Livezje</p>
         </div>
       </article>
       <article class="player rv">
-        <div class="player-photo" style="background-image:linear-gradient(150deg,#4A0B3A 0%,#9B2280 45%,#150A22 100%)"></div>
+        <div class="player-photo" style="background-image:url('photos/Genesis.jpg')"></div>
+        <div class="player-photo alt" style="background-image:url('photos/Gene.jpg')"></div>
         <div class="p-body">
           <p class="p-name">Genesis</p>
         </div>
