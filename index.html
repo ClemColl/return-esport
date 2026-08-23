@@ -781,7 +781,9 @@ p{margin:0}
 .story-card p{color:var(--muted);font-size:14.5px;line-height:1.6}
 
 .closing-line{
-  margin-top:clamp(46px,7vh,80px);
+  /* premier élément du bloc .cta : l'espacement vient du padding et du
+     gap de la carte, pas d'une marge propre — sinon ça double l'écart. */
+  position:relative;z-index:1;
   font-family:var(--display);font-weight:700;text-transform:uppercase;
   font-size:clamp(20px,3.2vw,40px);line-height:1.16;letter-spacing:.005em;
   color:var(--muted);text-align:center;text-wrap:balance;
@@ -824,6 +826,16 @@ p{margin:0}
   content:"";position:absolute;inset:0;pointer-events:none;
   background:repeating-linear-gradient(0deg,rgba(255,255,255,.02) 0 1px,transparent 1px 4px);
 }
+/* le roster nu shrink-wrap sous justify-items:center — sans ce width:100%
+   ses colonnes 1fr n'ont rien à diviser et les cartes se tassent au centre. */
+.cta-roster{
+  position:relative;z-index:1;width:100%;max-width:760px;
+  margin-block:4px;
+}
+/* à cette largeur, le nom le plus long ("KairosZen") déborde de la carte
+   avec la taille utilisée dans le roster pleine largeur d'origine. */
+.cta-roster .p-name{font-size:clamp(14px,1.7vw,18px)}
+.cta-roster .p-body{padding:clamp(12px,1.6vw,18px)}
 .cta h2{
   background:linear-gradient(170deg,#fff,#F0D9FF 45%,var(--pink) 115%);
   -webkit-background-clip:text;background-clip:text;color:transparent;
@@ -865,14 +877,14 @@ footer p{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transf
       <span class="l1" data-t="RETURN">RETURN</span>
       <span class="l2">eSport</span>
     </h1>
-    <p class="hero-sub">Quatre joueurs. Six mois d'existence. Une division locale à Bordeaux-Lac, et déjà le <strong>Top 8 des Ligues Locales</strong> sur EVA After-H.<br>Il nous manque une chose : des couleurs à défendre.</p>
+    <p class="hero-sub">Quatre joueurs. Six mois d'existence.<br>Une division locale à Bordeaux-Lac, et déjà <strong>Top 8 des Ligues Locales</strong><!-- sur EVA After-H-->.<br>Il nous manque une chose : des couleurs à défendre.</p>
     <div class="hero-facts">
       <span>EVA After-H</span>
       <span>Bordeaux-Lac</span>
       <span>Summit Stage 2 · 27 sept.</span>
       <span>Split 2 en cours</span>
     </div>
-    <a class="scroll-cue" href="#acte-1">Dérouler</a>
+    <a class="scroll-cue" href="#acte-1">Scroll</a>
   </div>
 </header>
 
@@ -883,43 +895,6 @@ footer p{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transf
       <p class="num">Acte I — L'équipe</p>
       <h2>Six mois<br>pour aller<br>chercher le Summit</h2>
       <p class="lede">Return eSport s'est formée début 2026 à EVA Bordeaux-Lac.<br>Quatre joueurs, une salle, aucune structure derrière.<br>Voilà ce qu'on en a fait.</p>
-    </div>
-
-    <!-- ============ ROSTER ============
-         PHOTOS : remplace le `background-image` de chaque .player-photo
-         par url("chemin/vers/photo.jpg"). Le cadrage est déjà réglé
-         (center 22%), pense à des portraits verticaux.
-         ============================== -->
-    <div class="roster">
-      <article class="player rv">
-        <span class="p-cap">Capitaine</span>
-        <div class="player-photo" style="background-image:url('photos/Kairos.jpg')"></div>
-        <div class="player-photo alt" style="background-image:url('photos/Kai.jpg')"></div>
-        <div class="p-body">
-          <p class="p-name">KairosZen</p>
-        </div>
-      </article>
-      <article class="player rv">
-        <div class="player-photo" style="background-image:url('photos/Zepri.jpg')"></div>
-        <div class="player-photo alt" style="background-image:url('photos/Zep.jpg')"></div>
-        <div class="p-body">
-          <p class="p-name">Zepri</p>
-        </div>
-      </article>
-      <article class="player rv">
-        <div class="player-photo" style="background-image:url('photos/Livezje.jpg')"></div>
-        <div class="player-photo alt" style="background-image:url('photos/Liv.jpg')"></div>
-        <div class="p-body">
-          <p class="p-name">Livezje</p>
-        </div>
-      </article>
-      <article class="player rv">
-        <div class="player-photo" style="background-image:url('photos/Genesis.jpg')"></div>
-        <div class="player-photo alt" style="background-image:url('photos/Gene.jpg')"></div>
-        <div class="p-body">
-          <p class="p-name">Genesis</p>
-        </div>
-      </article>
     </div>
 
     <!-- frise -->
@@ -1227,14 +1202,48 @@ footer p{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transf
       <article class="story-card">
         <p class="idx">Le chaînon</p>
         <h3>Ce qui nous manque</h3>
-        <p>Pas le niveau : l'organisation. On gère créneaux, déplacements, VOD et communication à quatre. Un cadre structuré, c'est la suite logique de ce qu'on a commencé.</p>
+        <p>L'organisation. On gère créneaux, déplacements, reviews et communication à quatre. Un cadre structuré, c'est la suite logique de ce qu'on a commencé.</p>
       </article>
     </div>
 
-    <p class="closing-line rv">On est allés aussi loin que quatre joueurs peuvent aller seuls.<br><span>La suite se joue à cinq.</span></p>
-
-    <!-- CTA -->
+    <!-- CTA : la closing line et le roster sont regroupés ici, dans le
+         même bloc que le message de remerciement — un seul temps fort
+         final plutôt que trois moments distincts. -->
     <div class="cta rv">
+      <p class="closing-line">On est allés aussi loin que quatre joueurs peuvent aller seuls.<br><span>La suite se joue à cinq.</span></p>
+
+      <div class="roster cta-roster">
+        <article class="player rv">
+          <span class="p-cap">Capitaine</span>
+          <div class="player-photo" style="background-image:url('photos/Kairos.jpg')"></div>
+          <div class="player-photo alt" style="background-image:url('photos/Kai.jpg')"></div>
+          <div class="p-body">
+            <p class="p-name">KairosZen</p>
+          </div>
+        </article>
+        <article class="player rv">
+          <div class="player-photo" style="background-image:url('photos/Zepri.jpg')"></div>
+          <div class="player-photo alt" style="background-image:url('photos/Zep.jpg')"></div>
+          <div class="p-body">
+            <p class="p-name">Zepri</p>
+          </div>
+        </article>
+        <article class="player rv">
+          <div class="player-photo" style="background-image:url('photos/Livezje.jpg')"></div>
+          <div class="player-photo alt" style="background-image:url('photos/Liv.jpg')"></div>
+          <div class="p-body">
+            <p class="p-name">Livezje</p>
+          </div>
+        </article>
+        <article class="player rv">
+          <div class="player-photo" style="background-image:url('photos/Genesis.jpg')"></div>
+          <div class="player-photo alt" style="background-image:url('photos/Gene.jpg')"></div>
+          <div class="p-body">
+            <p class="p-name">Genesis</p>
+          </div>
+        </article>
+      </div>
+
       <h2>MERCI D'ÊTRE<br>ALLÉ AU BOUT</h2>
       <p class="lede">Une équipe jeune, sans palmarès long, née il y a six mois à Bordeaux-Lac — qui n'a pas l'intention de s'arrêter au Stage 2.</p>
       <p class="cta-line">Huit structures ont déjà leur nom sur EVA.<br><em>Il manque le vôtre.</em></p>
