@@ -822,14 +822,13 @@ p{margin:0}
 
 /* CTA */
 .cta{
-  --cta-pad-x:clamp(22px,4vw,60px);
+  /* le roster est parti (voir .finale-roster) : il ne reste que trois
+     lignes de texte centrées, donc plus besoin d'une carte aussi large
+     que la page — une carte resserrée évite le grand vide autour. */
   position:relative;margin-top:clamp(60px,9vh,110px);
-  /* la carte finale déborde du gouttière de .wrap, jusqu'à affleurer son
-     propre bord — la dernière carte de la page a le droit d'être un peu
-     plus large que le reste, ça sert le roster qu'elle contient. */
-  width:calc(100% + 2 * var(--gut));margin-inline:calc(-1 * var(--gut));
+  max-width:680px;margin-inline:auto;
   border:1px solid var(--line-strong);border-radius:22px;overflow:hidden;
-  padding:clamp(38px,6vw,80px) var(--cta-pad-x);
+  padding:clamp(34px,6vw,56px) clamp(24px,5vw,44px);
   text-align:center;display:grid;gap:24px;justify-items:center;
   background:
     radial-gradient(ellipse 80% 120% at 50% 120%,rgba(255,45,142,.2),transparent 62%),
@@ -881,6 +880,10 @@ p{margin:0}
 
 footer{padding-block:clamp(40px,6vh,70px) clamp(30px,5vh,54px);text-align:center}
 footer p{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);line-height:2}
+footer .made-by{
+  margin-top:8px;text-transform:none;letter-spacing:.02em;
+  font-family:var(--body);font-size:12px;color:var(--dim);line-height:1.6;
+}
 
 /* ---------- motion off ---------- */
 @media(prefers-reduced-motion:reduce){
@@ -1225,6 +1228,7 @@ footer p{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transf
 
   <footer>
     <p>Return eSport — Zepri · KairosZen · Livezje · Genesis<br>Données : competitive.eva.gg · Août 2026</p>
+    <p class="made-by">Made with ❤️ by Zepri</p>
   </footer>
 </section>
 
