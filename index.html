@@ -840,16 +840,13 @@ p{margin:0}
   content:"";position:absolute;inset:0;pointer-events:none;
   background:repeating-linear-gradient(0deg,rgba(255,255,255,.02) 0 1px,transparent 1px 4px);
 }
-/* le roster déborde volontairement dans le padding intérieur de .cta
-   (jusqu'à 12px du bord) : des portraits nettement plus imposants que
-   s'ils restaient cantonnés à la largeur de contenu de la carte.
-   .cta a overflow:hidden mais reste plus large que le roster (12px de
-   marge de chaque côté), donc rien n'est rogné. */
-.cta-roster{
-  position:relative;z-index:1;
-  width:calc(100% + 2 * var(--cta-pad-x) - 24px);
-  margin-inline:calc(-1 * var(--cta-pad-x) + 12px);
-  margin-block:4px;
+/* roster + closing-line : maintenant hors du cadre .cta, donc en pleine
+   largeur de .wrap directement (pas besoin des débordements calculés
+   qu'il fallait pour caser de grands portraits dans le padding d'une
+   carte — ici il n'y a plus de carte à contourner). */
+.finale-roster{
+  margin-top:clamp(48px,7vh,80px);
+  display:grid;gap:clamp(28px,4vh,40px);
 }
 .cta h2{
   background:linear-gradient(170deg,#fff,#F0D9FF 45%,var(--pink) 115%);
@@ -1177,11 +1174,10 @@ footer p{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transf
 
     <p class="missing-piece rv">Ce qui nous manque&nbsp;? <strong>Une organisation.</strong><span>On gère créneaux, déplacements, reviews et communication à quatre. Un cadre structuré, c'est la suite logique de ce qu'on a commencé.</span></p>
 
-    <!-- CTA : la closing line et le roster sont regroupés ici, dans le
-         même bloc que le message de remerciement — un seul temps fort
-         final plutôt que trois moments distincts. -->
-    <div class="cta rv">
-      <div class="roster cta-roster">
+    <!-- le roster et sa phrase clôturent le récit ici, hors du cadre
+         final — le cadre .cta ne porte plus que le message + l'appel. -->
+    <div class="finale-roster rv">
+      <div class="roster">
         <article class="player rv">
           <span class="p-cap">Capitaine</span>
           <div class="player-photo" style="background-image:url('photos/Kairos.jpg')"></div>
@@ -1214,7 +1210,10 @@ footer p{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transf
       </div>
 
       <p class="closing-line">On est allés aussi loin que quatre joueurs peuvent aller seuls.<br><span>La suite se joue à cinq.</span></p>
+    </div>
 
+    <!-- CTA : le message de remerciement + l'appel, seuls dans leur cadre. -->
+    <div class="cta rv">
       <p class="cta-line">Huit structures ont déjà leur nom sur EVA.<br><em>Il manque le vôtre.</em></p>
       <p class="lede">Merci d'être allé au bout pour notre jeune équipe qui n'a pas l'intention de s'arrêter au Stage 2.</p>
       <div class="sig">
