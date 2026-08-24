@@ -856,15 +856,30 @@ p{margin:0}
   -webkit-background-clip:text;background-clip:text;color:transparent;
   position:relative;z-index:1;
 }
-.cta .lede{position:relative;z-index:1;text-align:center;margin-inline:auto}
+/* rythme du bloc final : sans ça, closing-line / cta-line / lede / sig
+   sont juste posées les unes sous les autres au même espacement, même
+   poids visuel — ça se lit comme une pile, pas comme un texte composé.
+   cta-line reste le vrai temps fort (gap au-dessus agrandi) ; lede est
+   ramenée contre elle comme une légende, pas un paragraphe à part ;
+   sig est détachée par un filet, en signature de bas de carte. */
 .cta-line{
-  position:relative;z-index:1;
+  position:relative;z-index:1;margin-top:14px;
   font-family:var(--display);text-transform:uppercase;
   font-size:clamp(19px,2.8vw,32px);line-height:1.15;letter-spacing:-.01em;
   color:var(--text);max-width:22ch;
 }
 .cta-line em{font-style:normal;color:var(--pink)}
-.sig{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:center;font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+.cta .lede{
+  position:relative;z-index:1;text-align:center;margin-inline:auto;
+  margin-top:-10px;max-width:42ch;
+  font-size:clamp(13px,1.3vw,14.5px);color:var(--dim);
+}
+.sig{
+  position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:center;
+  font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);
+  margin-top:16px;padding-top:22px;width:min(100%,320px);
+  border-top:1px solid var(--line);
+}
 .sig img{height:34px;width:auto;filter:drop-shadow(0 0 18px rgba(168,85,247,.6))}
 
 footer{padding-block:clamp(40px,6vh,70px) clamp(30px,5vh,54px);text-align:center}
@@ -1160,14 +1175,12 @@ footer p{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transf
       <p class="lede">Ce qu'on vient de vous décrire, on ne l'a pas construit — on l'a vécu. Et en le relisant, on se rend compte que notre saison a la forme d'un récit.</p>
     </div>
 
-    <p class="missing-piece rv">Ce qui nous manque&nbsp;? <strong>L'organisation.</strong><span>On gère créneaux, déplacements, reviews et communication à quatre. Un cadre structuré, c'est la suite logique de ce qu'on a commencé.</span></p>
+    <p class="missing-piece rv">Ce qui nous manque&nbsp;? <strong>Une organisation.</strong><span>On gère créneaux, déplacements, reviews et communication à quatre. Un cadre structuré, c'est la suite logique de ce qu'on a commencé.</span></p>
 
     <!-- CTA : la closing line et le roster sont regroupés ici, dans le
          même bloc que le message de remerciement — un seul temps fort
          final plutôt que trois moments distincts. -->
     <div class="cta rv">
-      <p class="closing-line">On est allés aussi loin que quatre joueurs peuvent aller seuls.<br><span>La suite se joue à cinq.</span></p>
-
       <div class="roster cta-roster">
         <article class="player rv">
           <span class="p-cap">Capitaine</span>
@@ -1200,7 +1213,8 @@ footer p{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transf
         </article>
       </div>
 
-      
+      <p class="closing-line">On est allés aussi loin que quatre joueurs peuvent aller seuls.<br><span>La suite se joue à cinq.</span></p>
+
       <p class="cta-line">Huit structures ont déjà leur nom sur EVA.<br><em>Il manque le vôtre.</em></p>
       <p class="lede">Merci d'être allé au bout pour notre jeune équipe qui n'a pas l'intention de s'arrêter au Stage 2.</p>
       <div class="sig">
